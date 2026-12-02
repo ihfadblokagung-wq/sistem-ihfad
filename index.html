@@ -2834,8 +2834,8 @@
     // ║  Kosongkan keduanya jika tidak ingin memakai Spreadsheet.        ║
     // ╚══════════════════════════════════════════════════════════════════╝
     const KONFIG_SINKRON = {
-        url:   'https://script.google.com/macros/s/AKfycbxlEysOZnsbgwH-0wZoKwViDFAkb9Lp-E5PD1fegnsM5DFB05Ml9i4AuOIVajPoDkBjyQ/exec'
-        token: 'ihfad_darussalam_blokagung_2026'  
+        url:   'https://script.google.com/macros/s/AKfycbxlEysOZnsbgwH-0wZoKwViDFAkb9Lp-E5PD1fegnsM5DFB05Ml9i4AuOIVajPoDkBjyQ/exec',   // contoh: 'https://script.google.com/macros/s/AKfycb.../exec'
+        token: 'ihfad_darussalam_blokagung_2026'    // contoh: 'santri-ihfad-8392-kuat-sekali'
     };
 
     // PENTING: gunakan fungsi ini (bukan toISOString()) untuk mendapatkan tanggal "YYYY-MM-DD".
@@ -7873,12 +7873,12 @@
                 return j;
             } catch (e) {
                 if (e.name === 'AbortError') { const x = new Error('Server tidak menjawab (waktu habis)'); x.offline = true; throw x; }
-                if (e instanceof TypeError) { e.offline = true; }
+                if (e instanceof TypeError) { e.offline = true; e.message = 'Tidak bisa menghubungi server. Periksa: (1) URL Web App benar & berakhiran /exec, (2) deploy akses "Anyone", (3) koneksi internet.'; }
                 throw e;
             } finally { clearTimeout(t); }
         }
         function galat(e) {
-            if (e && e.offline) atur('offline', 'Tidak ada koneksi. Perubahan aman di perangkat dan dikirim otomatis nanti.');
+            if (e && e.offline) atur('offline', (e.message || 'Tidak ada koneksi.') + ' Perubahan aman di perangkat dan dikirim otomatis nanti.');
             else atur('error', (e && e.message) || 'Terjadi kesalahan');
         }
         function tanya(pesan, warna) {
