@@ -2827,6 +2827,17 @@
 </div>
 
 <script>
+    // ╔══════════════════════════════════════════════════════════════════╗
+    // ║  ISI DI SINI: sambungan ke Google Spreadsheet                    ║
+    // ║  1. url   = alamat Web App dari Apps Script (berakhiran /exec)   ║
+    // ║  2. token = sama persis dengan TOKEN di Code.gs                  ║
+    // ║  Kosongkan keduanya jika tidak ingin memakai Spreadsheet.        ║
+    // ╚══════════════════════════════════════════════════════════════════╝
+    const KONFIG_SINKRON = {
+        url:   'https://script.google.com/macros/s/AKfycbxlEysOZnsbgwH-0wZoKwViDFAkb9Lp-E5PD1fegnsM5DFB05Ml9i4AuOIVajPoDkBjyQ/exec', 
+        token: 'GANTI_DENGAN_TOKEN_RAHASIA_ANDA'  
+    };
+
     // PENTING: gunakan fungsi ini (bukan toISOString()) untuk mendapatkan tanggal "YYYY-MM-DD".
     // toISOString() mengonversi ke UTC dulu, sehingga di zona waktu WIB (UTC+7) absen yang
     // dilakukan dini hari (sebelum jam 07:00) bisa salah tercatat mundur satu hari.
@@ -7805,7 +7816,7 @@
         const tulisLokal = (k, v) => setAsli.call(localStorage, k, v);
         const el = id => document.getElementById(id);
         const bacaJson = (k, def) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? def : v; } catch (e) { return def; } };
-        const cfg = () => { const c = bacaJson(K_CFG, null); return c && c.url && c.token ? c : null; };
+        const cfg = () => { const c = bacaJson(K_CFG, null) || KONFIG_SINKRON; return c && c.url && c.token ? c : null; };
 
         let versi = bacaJson(K_VER, null);            // null = perangkat ini belum pernah tersambung
         let kotor = new Set(bacaJson(K_KOTOR, []));   // kunci yang berubah & belum terkirim
@@ -8016,7 +8027,7 @@
         async function hubungkan() {
             const url = el('sinkronUrl').value.trim();
             const token = el('sinkronToken').value.trim();
-            if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)) return tampilkanNotifikasi('https://script.google.com/macros/s/AKfycbxlEysOZnsbgwH-0wZoKwViDFAkb9Lp-E5PD1fegnsM5DFB05Ml9i4AuOIVajPoDkBjyQ/exec', 'var(--warning-color)');
+            if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)) return tampilkanNotifikasi('⚠️ URL Web App harus diawali https://script.google.com/ dan berakhiran /exec', 'var(--warning-color)');
             if (!token) return tampilkanNotifikasi('⚠️ Token wajib diisi', 'var(--warning-color)');
             const cfgLama = localStorage.getItem(K_CFG);
             tulisLokal(K_CFG, JSON.stringify({ url, token }));
