@@ -8016,7 +8016,7 @@
         async function hubungkan() {
             const url = el('sinkronUrl').value.trim();
             const token = el('sinkronToken').value.trim();
-            if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)) return tampilkanNotifikasi('⚠️ URL Web App harus diawali https://script.google.com/ dan berakhiran /exec', 'var(--warning-color)');
+            if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)) return tampilkanNotifikasi('https://script.google.com/macros/s/AKfycbxlEysOZnsbgwH-0wZoKwViDFAkb9Lp-E5PD1fegnsM5DFB05Ml9i4AuOIVajPoDkBjyQ/exec', 'var(--warning-color)');
             if (!token) return tampilkanNotifikasi('⚠️ Token wajib diisi', 'var(--warning-color)');
             const cfgLama = localStorage.getItem(K_CFG);
             tulisLokal(K_CFG, JSON.stringify({ url, token }));
