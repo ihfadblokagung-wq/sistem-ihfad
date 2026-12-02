@@ -2834,8 +2834,8 @@
     // ║  Kosongkan keduanya jika tidak ingin memakai Spreadsheet.        ║
     // ╚══════════════════════════════════════════════════════════════════╝
     const KONFIG_SINKRON = {
-        url:   'https://script.google.com/macros/s/AKfycbxlEysOZnsbgwH-0wZoKwViDFAkb9Lp-E5PD1fegnsM5DFB05Ml9i4AuOIVajPoDkBjyQ/exec',   // contoh: 'https://script.google.com/macros/s/AKfycb.../exec'
-        token: 'ihfad_darussalam_blokagung_2026'    // contoh: 'santri-ihfad-8392-kuat-sekali'
+        url:   '',   // contoh: 'https://script.google.com/macros/s/AKfycb.../exec'
+        token: ''    // contoh: 'santri-ihfad-8392-kuat-sekali'
     };
 
     // PENTING: gunakan fungsi ini (bukan toISOString()) untuk mendapatkan tanggal "YYYY-MM-DD".
@@ -7821,7 +7821,7 @@
         let versi = bacaJson(K_VER, null);            // null = perangkat ini belum pernah tersambung
         let kotor = new Set(bacaJson(K_KOTOR, []));   // kunci yang berubah & belum terkirim
         let status = 'mati', pesanStatus = '', terakhirOk = '';
-        let sedangKirim = false, antrian = false, timer = null, konflik = [], adaBaru = [], bolehKeluar = false, detik = 0;
+        let lewat = false, ctlAktif = null, sedangKirim = false, antrian = false, timer = null, konflik = [], adaBaru = [], bolehKeluar = false, detik = 0;
 
         const simpanVersi = () => tulisLokal(K_VER, JSON.stringify(versi || {}));
         const simpanKotor = () => tulisLokal(K_KOTOR, JSON.stringify([...kotor]));
@@ -7862,7 +7862,9 @@
         async function panggil(aksi, muatan, batas) {
             const c = cfg();
             if (!c) throw new Error('Belum dikonfigurasi');
+            if (lewat) { const x = new Error('Sinkronisasi awal dilewati'); x.offline = true; throw x; }
             const ctl = new AbortController();
+            ctlAktif = ctl;
             const t = setTimeout(() => ctl.abort(), batas || 25000);
             try {
                 // tanpa header Content-Type => "text/plain": permintaan sederhana, tidak butuh preflight CORS
@@ -7979,12 +7981,14 @@
             if (!cfg()) return false;
             const lapis = document.createElement('div');
             lapis.style.cssText = 'position:fixed;inset:0;z-index:9000;background:rgba(241,245,249,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#334155;font-weight:600;';
-            lapis.innerHTML = '<i class="fa-solid fa-cloud-arrow-down fa-beat" style="font-size:42px;color:#3b82f6;"></i><div>Menyinkronkan dengan Google Spreadsheet…</div><div style="font-size:12px;font-weight:400;color:#64748b;">Jika lama, aplikasi akan lanjut memakai data di perangkat ini.</div>';
+            lapis.innerHTML = '<i class="fa-solid fa-cloud-arrow-down fa-beat" style="font-size:42px;color:#3b82f6;"></i><div>Menyinkronkan dengan Google Spreadsheet…</div><div style="font-size:12px;font-weight:400;color:#64748b;">Jika lama, klik tombol di bawah.</div><button type="button" id="sinkronLewati" style="margin-top:6px;padding:11px 20px;border:none;border-radius:8px;background:#334155;color:#fff;font:600 13px Poppins,sans-serif;cursor:pointer;">Lewati, pakai data di perangkat</button>';
             document.body.appendChild(lapis);
+            el('sinkronLewati').onclick = () => { lewat = true; if (ctlAktif) ctlAktif.abort(); lapis.remove(); };
             let berubah = false;
             atur('kirim', 'Menyinkronkan…');
             try { berubah = await selaraskan(); } catch (e) { galat(e); }
             lapis.remove();
+            lewat = false;
             return berubah;
         }
 
