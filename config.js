@@ -5,5 +5,5 @@ window.KONFIG_IHFAD = {
 
   // Kunci sinkronisasi (sama persis dengan KUNCI di Code.gs).
   // Kosongkan jika ingin mengetik kunci sendiri di tiap perangkat (lebih aman).
-  kunci: 'GANTI-DENGAN-KUNCI-RAHASIA-ANDA'
+  kunci: ''
 };
