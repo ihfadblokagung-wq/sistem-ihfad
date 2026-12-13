@@ -1385,11 +1385,88 @@ html[data-tema="gelap"] .dash-kpi { background: linear-gradient(150deg, #0e2118,
 /* Cetak blangko: elemen antarmuka tidak ikut tercetak, dan wadah kosong diberi keterangan (bukan halaman kosong tanpa penjelasan) */
 @media print {
     #syncPill, #syncSplash, #topbarBaru, .tb-menu, #tbInstall, .mobile-menu-btn, .toast-notification { display: none !important; }
+    /* Penting: tanpa animasi saat dicetak. Animasi masuk halaman (mulai dari transparan) bisa dimulai ulang saat pindah ke mode cetak dan membuat kertas kosong. */
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .page, .page.active, .main-content, .page-container { opacity: 1 !important; transform: none !important; visibility: visible !important; }
 }
 #previewBlangko:empty::before, #previewBlangkoAll:empty::before, #previewBlangkoDataSiswa:empty::before { content: 'Belum ada lembar untuk dicetak. Pilih filter lalu tampilkan lembarnya, dan pastikan data santri sudah terisi.'; display: block; padding: 28px 18px; text-align: center; font-weight: 600; color: #475569; border: 2px dashed #cbd5e1; border-radius: 14px; }
 #previewBlangkoAll:empty::before { content: 'Belum ada lembar. Klik salah satu tombol "Cetak Jilid ... Semua" di atas untuk membuat dan mencetak lembarnya.'; }
 </style>
 
+<style id="desainTemplate">
+.btn-template { background: linear-gradient(135deg, #f5b301, #f59e0b) !important; color: #3b2a00 !important; box-shadow: 0 8px 16px -10px rgba(245,179,1,.9), inset 0 1px 0 rgba(255,255,255,.45); }
+.btn-template:hover { filter: brightness(1.06); }
+</style>
+<style id="desainGelap2">
+/* Mode gelap menyeluruh: tabel, kontrol, dan elemen berwarna tetap yang tadinya tetap putih */
+@media screen {
+html[data-tema="gelap"] tr, html[data-tema="gelap"] tbody tr { background: var(--card-bg) !important; }
+html[data-tema="gelap"] tbody tr:nth-child(even) { background: #0b1c14 !important; }
+html[data-tema="gelap"] tbody tr:hover { background: #143024 !important; }
+html[data-tema="gelap"] td { background-color: transparent; color: var(--text-main); border-color: var(--garis); }
+html[data-tema="gelap"] th { background: #14301f !important; color: #d3f5e0 !important; border-color: var(--garis); }
+html[data-tema="gelap"] #tabelRekapBulanan td:nth-child(2), html[data-tema="gelap"] #tabelRekapBulanan td:nth-child(3), html[data-tema="gelap"] #tabelRekapBulanan td:nth-child(4), html[data-tema="gelap"] #tabelRekapCustom td:nth-child(2), html[data-tema="gelap"] #tabelRekapCustom td:nth-child(3), html[data-tema="gelap"] #tabelRekapCustom td:nth-child(4), html[data-tema="gelap"] #tabelRekapCustom td:nth-child(6), html[data-tema="gelap"] #tabelRekapBulanan td:first-child, html[data-tema="gelap"] #tabelRekapCustom td:first-child { background: #0e2118 !important; }
+html[data-tema="gelap"] th.sortable:hover { background: #1b3d29 !important; }
+html[data-tema="gelap"] .table-controls, html[data-tema="gelap"] .absen-input-group, html[data-tema="gelap"] .multi-dd-panel, html[data-tema="gelap"] .chip-akses.abu, html[data-tema="gelap"] .baris-absen-kelompok, html[data-tema="gelap"] .baris-absen-kelompok:nth-child(even) { background: #0e2118 !important; color: var(--text-main); border-color: var(--garis) !important; }
+html[data-tema="gelap"] .multi-dd-item:hover { background: #143024 !important; }
+html[data-tema="gelap"] .settings-box, html[data-tema="gelap"] .edit-mode-alert { background: #2a2410 !important; color: #fde68a; border-color: #5b4a12 !important; }
+html[data-tema="gelap"] .dash-bar-track { background: #14301f; }
+html[data-tema="gelap"] :is([style*="background:#fff"], [style*="background: #fff"], [style*="background-color:#fff"], [style*="background-color: #fff"], [style*="background:#f8fafc"], [style*="background: #f8fafc"], [style*="background-color:#f8fafc"], [style*="background-color: #f8fafc"], [style*="background:#f1f5f9"], [style*="background: #f1f5f9"], [style*="background-color:#f1f5f9"], [style*="background-color: #f1f5f9"], [style*="background:#eff6ff"], [style*="background: #eff6ff"], [style*="background-color:#eff6ff"], [style*="background-color: #eff6ff"]):not(.badge-status):not(.dash-kpi-icon):not(.dash-kpi-icon *) { background: #0e2118 !important; border-color: var(--garis) !important; }
+html[data-tema="gelap"] :is([style*="background:#fef3c7"], [style*="background: #fef3c7"], [style*="background-color:#fef3c7"], [style*="background-color: #fef3c7"]):not(.badge-status):not(.dash-kpi-icon):not(.dash-kpi-icon *) { background: #3a2f0b !important; }
+html[data-tema="gelap"] :is([style*="background:#fee2e2"], [style*="background: #fee2e2"], [style*="background-color:#fee2e2"], [style*="background-color: #fee2e2"]):not(.badge-status):not(.dash-kpi-icon):not(.dash-kpi-icon *) { background: #3a1414 !important; }
+html[data-tema="gelap"] :is([style*="background:#dcfce7"], [style*="background: #dcfce7"], [style*="background-color:#dcfce7"], [style*="background-color: #dcfce7"]):not(.badge-status):not(.dash-kpi-icon):not(.dash-kpi-icon *) { background: #0f3a22 !important; }
+html[data-tema="gelap"] :is([style*="background:#ffedd5"], [style*="background: #ffedd5"], [style*="background-color:#ffedd5"], [style*="background-color: #ffedd5"]):not(.badge-status):not(.dash-kpi-icon):not(.dash-kpi-icon *) { background: #3a230f !important; }
+html[data-tema="gelap"] :is([style*="background:#fef9c3"], [style*="background: #fef9c3"], [style*="background-color:#fef9c3"], [style*="background-color: #fef9c3"]):not(.badge-status):not(.dash-kpi-icon):not(.dash-kpi-icon *) { background: #38330b !important; }
+html[data-tema="gelap"] :is([style*="background:#dbeafe"], [style*="background: #dbeafe"], [style*="background-color:#dbeafe"], [style*="background-color: #dbeafe"]):not(.badge-status):not(.dash-kpi-icon):not(.dash-kpi-icon *) { background: #12284a !important; }
+html[data-tema="gelap"] :is([style*="color:#92400e"], [style*="color: #92400e"]):not(.badge-status):not(.dash-kpi-icon):not(.dash-kpi-icon *) { color: #fcd34d !important; }
+html[data-tema="gelap"] :is([style*="color:#991b1b"], [style*="color: #991b1b"]):not(.badge-status):not(.dash-kpi-icon):not(.dash-kpi-icon *) { color: #fca5a5 !important; }
+html[data-tema="gelap"] :is([style*="color:#166534"], [style*="color: #166534"]):not(.badge-status):not(.dash-kpi-icon):not(.dash-kpi-icon *) { color: #86efac !important; }
+html[data-tema="gelap"] :is([style*="color:#1e40af"], [style*="color: #1e40af"]):not(.badge-status):not(.dash-kpi-icon):not(.dash-kpi-icon *) { color: #93c5fd !important; }
+html[data-tema="gelap"] :is([style*="color:#854d0e"], [style*="color: #854d0e"]):not(.badge-status):not(.dash-kpi-icon):not(.dash-kpi-icon *) { color: #fde047 !important; }
+html[data-tema="gelap"] :is([style*="color:#9a3412"], [style*="color: #9a3412"]):not(.badge-status):not(.dash-kpi-icon):not(.dash-kpi-icon *) { color: #fdba74 !important; }
+html[data-tema="gelap"] :is([style*="color:#1e293b"], [style*="color: #1e293b"]):not(.badge-status):not(.dash-kpi-icon):not(.dash-kpi-icon *) { color: #e3f7ec !important; }
+html[data-tema="gelap"] :is([style*="color:#0f172a"], [style*="color: #0f172a"]):not(.badge-status):not(.dash-kpi-icon):not(.dash-kpi-icon *) { color: #e3f7ec !important; }
+html[data-tema="gelap"] :is([style*="color:#334155"], [style*="color: #334155"]):not(.badge-status):not(.dash-kpi-icon):not(.dash-kpi-icon *) { color: #cfe5d7 !important; }
+html[data-tema="gelap"] :is([style*="color:#475569"], [style*="color: #475569"]):not(.badge-status):not(.dash-kpi-icon):not(.dash-kpi-icon *) { color: #b4cfc0 !important; }
+html[data-tema="gelap"] :is([style*="color:#64748b"], [style*="color: #64748b"]):not(.badge-status):not(.dash-kpi-icon):not(.dash-kpi-icon *) { color: #9bbbaa !important; }
+}
+</style>
+<style id="desainPenuh">
+/* Isi menu memenuhi lebar layar dan mengikuti zoom/ukuran jendela (tanpa batas lebar maksimum) */
+@media screen {
+.page-container { max-width: none !important; width: 100%; margin: 0; }
+.page, .form-card, .data-card { max-width: none; }
+.form-card { margin: 0; }
+@media (min-width: 900px) {
+    #registrationForm { display: grid; grid-template-columns: repeat(auto-fit, minmax(clamp(300px, 22%, 640px), 1fr)); column-gap: 26px; align-items: start; }
+    #registrationForm > :not(.form-group):not(.form-row) { grid-column: 1 / -1; }
+    #registrationForm .form-row { display: contents; }
+    #registrationForm .form-row .form-group { margin-bottom: 18px; }
+}
+.dash-kpi-grid { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.dash-grid { grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); }
+}
+</style>
+<style id="desainGelap3">
+/* Mode gelap: pratinjau lembar blangko dan kartu login. Hanya tampilan layar; hasil cetak tetap putih. */
+@media screen {
+html[data-tema="gelap"] .lembar-blangko { background: #0e2118 !important; color: #d5eadd !important; border-color: #2b4a3a !important; box-shadow: 0 18px 40px -22px rgba(0,0,0,.85); }
+html[data-tema="gelap"] .lembar-blangko * { color: #d5eadd !important; border-color: #4a6b58 !important; background-color: transparent !important; }
+html[data-tema="gelap"] .lembar-blangko th { background-color: #14301f !important; }
+html[data-tema="gelap"] .lembar-blangko tr:nth-child(even) td { background-color: rgba(255,255,255,.025) !important; }
+html[data-tema="gelap"] .lembar-blangko input, html[data-tema="gelap"] .lembar-blangko .garis-isian { border-color: #6f8f7c !important; }
+
+html[data-tema="gelap"] .login-box { background: linear-gradient(160deg, rgba(17,40,30,.94), rgba(8,22,16,.92)) !important; color: #d5eadd !important; border: 1px solid rgba(255,255,255,.09) !important; box-shadow: 0 60px 90px -34px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.07) !important; }
+html[data-tema="gelap"] .login-box h2, html[data-tema="gelap"] .login-box label { color: #e8f8ef !important; }
+html[data-tema="gelap"] .login-box .sub, html[data-tema="gelap"] .login-box p, html[data-tema="gelap"] .login-box small, html[data-tema="gelap"] .login-box div[style*="text-muted"] { color: #9bbbaa !important; }
+html[data-tema="gelap"] .login-box input { background: #0a1a12 !important; color: #e8f8ef !important; border-color: #2b4a3a !important; box-shadow: inset 2px 2px 6px rgba(0,0,0,.5), inset -1px -1px 4px rgba(255,255,255,.04) !important; }
+html[data-tema="gelap"] .login-box input::placeholder { color: #6f8f7c; }
+html[data-tema="gelap"] .login-box input:focus { border-color: #34d399 !important; box-shadow: inset 2px 2px 6px rgba(0,0,0,.4), 0 0 0 4px rgba(52,211,153,.2) !important; }
+html[data-tema="gelap"] .login-box a { color: #6ee7b7 !important; }
+html[data-tema="gelap"] .login-err { color: #fca5a5; }
+html[data-tema="gelap"] .login-ok { color: #86efac; }
+}
+</style>
 </head>
 <body>
 
@@ -1776,6 +1853,7 @@ html[data-tema="gelap"] .dash-kpi { background: linear-gradient(150deg, #0e2118,
                     
                     <div class="action-group">
                         <button type="button" id="btnDeleteMass" class="btn-delete-mass" onclick="hapusDataTerpilih()" title="Hapus data terpilih" style="display:none;"><i class="fa-solid fa-trash"></i><span class="btn-count-badge">0</span></button>
+                        <button type="button" class="btn-download btn-template" style="min-width: 170px; justify-content: center;" onclick="unduhTemplateSantri()"><i class="fa-solid fa-file-lines"></i><span class="btn-text"> Template Excel</span></button>
                         <button type="button" class="btn-download" style="min-width: 170px; justify-content: center;" onclick="downloadExcel()"><i class="fa-solid fa-file-export"></i><span class="btn-text"> Export Excel</span></button>
                         <div class="file-input-wrapper">
                             <span class="btn-label" style="min-width: 170px; justify-content: center;"><i class="fa-solid fa-folder-open"></i><span class="btn-text"> Pilih File Excel</span></span>
@@ -1822,6 +1900,7 @@ html[data-tema="gelap"] .dash-kpi { background: linear-gradient(150deg, #0e2118,
                 <div class="table-controls" style="justify-content: flex-end; margin-bottom: 20px;">
                     <div class="action-group">
                         <button type="button" id="btnDeleteMassPembimbing" class="btn-delete-mass" onclick="hapusPembimbingTerpilih()" title="Hapus data terpilih" style="display:none;"><i class="fa-solid fa-trash"></i><span class="btn-count-badge">0</span></button>
+                        <button type="button" class="btn-download btn-template" style="min-width: 170px; justify-content: center;" onclick="unduhTemplatePembimbing()"><i class="fa-solid fa-file-lines"></i><span class="btn-text"> Template Excel</span></button>
                         <button type="button" class="btn-download" style="min-width: 170px; justify-content: center;" onclick="downloadExcelPembimbing()"><i class="fa-solid fa-file-export"></i><span class="btn-text"> Export Excel</span></button>
                         <div class="file-input-wrapper">
                             <span class="btn-label" style="min-width: 170px; justify-content: center;"><i class="fa-solid fa-folder-open"></i><span class="btn-text"> Pilih File Excel</span></span>
@@ -8764,6 +8843,77 @@ html[data-tema="gelap"] .dash-kpi { background: linear-gradient(150deg, #0e2118,
             }
         }
         return asli.apply(window, arguments);
+    };
+})();
+</script>
+
+<script id="templateJs">
+/* Template Excel untuk impor Data Santri dan Data Asatidz (Pembimbing) */
+(function () {
+    function notif(t, w) { if (typeof tampilkanNotifikasi === 'function') tampilkanNotifikasi(t, w); }
+    function lebar(h) { return h.map(function (x) { return { wch: Math.max(16, String(x).length + 4) }; }); }
+    function daftarJilid() { return Array.prototype.map.call(document.querySelectorAll('#jilid option'), function (o) { return o.value; }).filter(Boolean); }
+    function daftarPondokAktif() { try { return (daftarPondok || []).filter(Boolean); } catch (e) { return []; } }
+    function buat(judul, contoh, petunjuk, namaFile) {
+        if (typeof XLSX === 'undefined') { notif('Pustaka Excel belum termuat. Periksa koneksi internet lalu coba lagi.', 'var(--danger-color)'); return; }
+        var wb = XLSX.utils.book_new();
+        var a = XLSX.utils.aoa_to_sheet([judul]); a['!cols'] = lebar(judul); XLSX.utils.book_append_sheet(wb, a, 'Template');
+        var b = XLSX.utils.aoa_to_sheet([judul].concat(contoh)); b['!cols'] = lebar(judul); XLSX.utils.book_append_sheet(wb, b, 'Contoh Pengisian');
+        var c = XLSX.utils.aoa_to_sheet(petunjuk.map(function (t) { return [t]; })); c['!cols'] = [{ wch: 120 }]; XLSX.utils.book_append_sheet(wb, c, 'Petunjuk');
+        XLSX.writeFile(wb, namaFile);
+        notif('\u2713 Template berhasil diunduh. Isi lembar "Template", lalu unggah lewat Pilih File Excel.');
+    }
+    var pondok = function () { var p = daftarPondokAktif(); return p.length ? p.join(', ') : '(isi sesuai nama pondok di Pengaturan)'; };
+    var jilid = function () { var j = daftarJilid(); return j.length ? j.join(' | ') : '(isi sesuai pilihan Jilid di aplikasi)'; };
+
+    window.unduhTemplateSantri = function () {
+        var judul = ['NIS', 'Nama Lengkap', 'Jenis Kelamin', 'Nama Ayah', 'Desa', 'Kecamatan', 'Kabupaten', 'Provinsi', 'TTL', 'Asrama', 'Kamar', 'Pondok', 'Jilid', 'Kelompok', 'Sekolah Kurikulum', 'Sekolah Diniyyah'];
+        var p = daftarPondokAktif(), j = daftarJilid();
+        var contoh = [
+            ['1001', 'AHMAD FULAN', 'LAKI-LAKI', 'BAPAK FULAN', 'DESA CONTOH', 'KECAMATAN CONTOH', 'BANYUWANGI', 'JAWA TIMUR', 'BANYUWANGI, 17 MEI 2012', 'ASRAMA A', '1', p[0] || 'PONDOK CONTOH', j[0] || '1', '1', 'SMP CONTOH', 'MADRASAH DINIYYAH CONTOH'],
+            ['1002', 'SITI FULANAH', 'PEREMPUAN', 'BAPAK FULANAH', 'DESA CONTOH', 'KECAMATAN CONTOH', 'BANYUWANGI', 'JAWA TIMUR', 'JEMBER, 3 MARET 2013', 'ASRAMA B', '2', p[0] || 'PONDOK CONTOH', j[1] || j[0] || '1', '2', '-', '-']
+        ];
+        var petunjuk = [
+            'PETUNJUK PENGISIAN TEMPLATE DATA SANTRI',
+            '',
+            '1. Isi data mulai baris ke-2 pada lembar "Template". Jangan mengubah, menghapus, atau menukar urutan judul kolom di baris 1.',
+            '2. Kolom wajib: NIS dan Nama Lengkap. Baris yang NIS atau namanya kosong akan dilewati saat impor.',
+            '3. NIS harus unik. NIS yang sudah terdaftar di aplikasi akan dilewati (tidak menimpa data lama).',
+            '4. Jenis Kelamin: isi LAKI-LAKI atau PEREMPUAN (boleh disingkat L atau P).',
+            '5. TTL: tulis tempat lalu tanggal lahir dipisah koma. Contoh: BANYUWANGI, 17 MEI 2012.',
+            '6. Pondok: isi sesuai daftar pondok di aplikasi: ' + pondok(),
+            '7. Jilid: isi persis seperti salah satu pilihan berikut: ' + jilid(),
+            '8. Kelompok: isi angka saja (1, 2, 3, dst). Jika dikosongkan, otomatis menjadi 1.',
+            '9. Kolom lain yang dikosongkan akan terisi tanda "-". Huruf otomatis diubah menjadi HURUF BESAR.',
+            '10. Simpan sebagai file .xlsx, lalu klik "Pilih File Excel" pada halaman Data Santri.',
+            '',
+            'Lembar "Contoh Pengisian" hanya contoh dan tidak ikut dibaca saat impor. Hanya lembar pertama ("Template") yang dibaca.'
+        ];
+        buat(judul, contoh, petunjuk, 'Template_Data_Santri.xlsx');
+    };
+
+    window.unduhTemplatePembimbing = function () {
+        var judul = ['NIS', 'Nama Lengkap', 'Jenis Kelamin', 'Pondok', 'Jilid', 'Kelompok', 'Sekolah Kurikulum', 'Sekolah Diniyyah'];
+        var p = daftarPondokAktif(), j = daftarJilid();
+        var contoh = [
+            ['P001', 'USTADZ FULAN', 'LAKI-LAKI', p[0] || 'PONDOK CONTOH', j[0] || '1', '1', '-', 'MADRASAH DINIYYAH CONTOH'],
+            ['P002', 'USTADZAH FULANAH', 'PEREMPUAN', p[0] || 'PONDOK CONTOH', j[1] || j[0] || '1', '2', '-', '-']
+        ];
+        var petunjuk = [
+            'PETUNJUK PENGISIAN TEMPLATE DATA ASATIDZ (PEMBIMBING)',
+            '',
+            '1. Isi data mulai baris ke-2 pada lembar "Template". Jangan mengubah, menghapus, atau menukar urutan judul kolom di baris 1.',
+            '2. Kolom wajib: NIS (ID) dan Nama Lengkap. Baris yang NIS atau namanya kosong akan dilewati saat impor.',
+            '3. Jenis Kelamin: isi LAKI-LAKI atau PEREMPUAN (boleh disingkat L atau P).',
+            '4. Pondok: isi sesuai daftar pondok di aplikasi: ' + pondok(),
+            '5. Jilid: isi sesuai jilid yang diampu, misalnya: ' + jilid(),
+            '6. Kelompok: isi angka saja (1, 2, 3, dst). Jika dikosongkan, otomatis menjadi 1.',
+            '7. Kolom lain yang dikosongkan akan terisi tanda "-". Huruf otomatis diubah menjadi HURUF BESAR.',
+            '8. Simpan sebagai file .xlsx, lalu klik "Pilih File Excel" pada halaman Data Asatidz.',
+            '',
+            'Lembar "Contoh Pengisian" hanya contoh dan tidak ikut dibaca saat impor. Hanya lembar pertama ("Template") yang dibaca.'
+        ];
+        buat(judul, contoh, petunjuk, 'Template_Data_Asatidz.xlsx');
     };
 })();
 </script>
